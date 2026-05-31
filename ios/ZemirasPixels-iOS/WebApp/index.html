@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#214d5b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Zemira's Pixels">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Zemira's Pixels</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/zemira-logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/zemira-logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="whimsy-sky" aria-hidden="true">
+    <span class="drift-star star-a"></span>
+    <span class="drift-star star-b"></span>
+    <span class="drift-star star-c"></span>
+    <span class="drift-ribbon ribbon-a"></span>
+    <span class="drift-ribbon ribbon-b"></span>
+    <span class="drift-tile tile-a"></span>
+    <span class="drift-tile tile-b"></span>
+  </div>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#play" aria-label="Zemira's Pixels home">
+        <img src="assets/zemira-logo.png" alt="" class="brand-icon">
+        <span>Zemira's Pixels</span>
+      </a>
+
+      <div class="top-stats" aria-label="Progress">
+        <div class="stat">
+          <span class="stat-icon star-mark" aria-hidden="true"></span>
+          <span id="starCount">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-icon streak-mark" aria-hidden="true"></span>
+          <span id="streakCount">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-icon pixel-mark" aria-hidden="true"></span>
+          <span id="pixelCount">0</span>
+        </div>
+      </div>
+
+      <div class="account-pill" aria-label="User account">
+        <span id="accountName">Guest</span>
+        <button id="loginButton" class="mini-button" type="button">Login</button>
+        <button id="logoutButton" class="mini-button is-hidden" type="button">Logout</button>
+      </div>
+
+      <div class="top-actions">
+        <button class="icon-button" id="soundButton" type="button" aria-label="Toggle sound" title="Toggle sound">
+          <span class="speaker-icon" aria-hidden="true"></span>
+        </button>
+        <button class="icon-button" id="resetButton" type="button" aria-label="Reset progress" title="Reset progress">
+          <span class="reset-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="play-layout" id="play">
+      <section class="quest-surface" aria-labelledby="questTitle">
+        <nav class="mode-strip" aria-label="Quest modes">
+          <button class="mode-button is-active" type="button" data-mode="letters">
+            <span class="mode-glyph glyph-letter" aria-hidden="true">A</span>
+            <span>Letters</span>
+          </button>
+          <button class="mode-button" type="button" data-mode="numbers">
+            <span class="mode-glyph glyph-number" aria-hidden="true">3</span>
+            <span>Numbers</span>
+          </button>
+          <button class="mode-button" type="button" data-mode="colors">
+            <span class="mode-glyph glyph-color" aria-hidden="true"></span>
+            <span>Colors</span>
+          </button>
+          <button class="mode-button" type="button" data-mode="story">
+            <span class="mode-glyph glyph-story" aria-hidden="true"></span>
+            <span>Story</span>
+          </button>
+          <button class="mode-button" type="button" data-mode="feelings">
+            <span class="mode-glyph glyph-feelings" aria-hidden="true"></span>
+            <span>Feelings</span>
+          </button>
+          <button class="mode-button" type="button" data-mode="calm">
+            <span class="mode-glyph glyph-calm" aria-hidden="true"></span>
+            <span>Calm</span>
+          </button>
+        </nav>
+
+        <div class="quest-frame">
+          <div class="quest-meta">
+            <span id="questChip" class="quest-chip">Letter Quest</span>
+            <span id="sessionTimer" class="timer">03:00</span>
+          </div>
+
+          <h1 id="questTitle">Find the picture that starts with B</h1>
+          <p id="questPrompt" class="quest-prompt">Every correct tile adds a pixel to Zemira's world.</p>
+
+          <div class="game-board" id="gameBoard" aria-live="polite"></div>
+
+          <div class="feedback-row">
+            <p id="feedbackText" class="feedback-text" aria-live="polite">Pick a tile when you are ready.</p>
+            <button id="nextButton" class="primary-action" type="button">
+              <span class="next-icon" aria-hidden="true"></span>
+              <span>New Tile</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side-rail" aria-label="Zemira's pixel world and resources">
+        <section class="world-panel" aria-labelledby="worldTitle">
+          <div class="panel-heading">
+            <h2 id="worldTitle">Pixel World</h2>
+            <span id="pieceCount" class="mini-count">0 pieces</span>
+          </div>
+          <canvas id="worldCanvas" class="world-canvas" width="420" height="280" aria-label="A growing pixel world"></canvas>
+          <div class="world-actions">
+            <button id="moveButton" class="soft-action" type="button">
+              <span class="move-icon" aria-hidden="true"></span>
+              <span>Move Break</span>
+            </button>
+            <button id="calmButton" class="soft-action" type="button">
+              <span class="calm-icon" aria-hidden="true"></span>
+              <span>Calm</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="seasonal-panel" aria-labelledby="seasonalTitle">
+          <div class="seasonal-art-wrap">
+            <img src="assets/zemira-leaf-adventure.png" alt="Illustrated autumn leaf playground adventure" class="seasonal-art">
+          </div>
+          <div class="seasonal-copy">
+            <span class="quest-chip">Seasonal quest</span>
+            <h2 id="seasonalTitle">Leaf Pile Adventure</h2>
+            <p>Count bright leaves, spot colors, and jump into a cozy movement reset.</p>
+            <div class="seasonal-actions">
+              <a class="soft-action mini-link" href="#games">Play Games</a>
+              <button id="seasonalMoveButton" class="soft-action" type="button">Leaf Jump</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="resources-panel" aria-labelledby="resourcesTitle">
+          <div class="panel-heading">
+            <h2 id="resourcesTitle">Quick Cards</h2>
+            <a class="mini-button mini-link" href="#printables">500 Cards</a>
+          </div>
+          <div class="resource-list" id="quickCards" aria-live="polite"></div>
+        </section>
+      </aside>
+    </main>
+
+    <section class="studio-section" id="studio" aria-labelledby="studioTitle">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">Drawing toy</span>
+          <h2 id="studioTitle">Picture Potion Studio</h2>
+          <p>Tap-paint pixels, mix a potion for a surprise drawing idea, or follow an easy step-by-step lesson.</p>
+        </div>
+        <div class="studio-actions">
+          <button id="potionButton" class="primary-action potion-action" type="button">
+            <span class="potion-mini" aria-hidden="true"></span>
+            <span>Mix Potion</span>
+          </button>
+          <button id="sparkleStudioButton" class="primary-action" type="button">
+            <span class="spark-icon" aria-hidden="true"></span>
+            <span>Sparkle</span>
+          </button>
+          <button id="clearStudioButton" class="soft-action" type="button">Clear</button>
+        </div>
+      </div>
+
+      <div class="studio-board-wrap">
+        <div class="drawing-zone">
+          <canvas id="studioCanvas" class="studio-canvas" width="320" height="240" aria-label="Tap to paint pixels"></canvas>
+          <div class="palette-grid" id="studioPalette" aria-label="Pixel paint colors"></div>
+        </div>
+
+        <aside class="potion-panel" aria-labelledby="potionTitle">
+          <div class="potion-cauldron" aria-hidden="true">
+            <span class="potion-liquid"></span>
+            <span class="potion-bubble bubble-one"></span>
+            <span class="potion-bubble bubble-two"></span>
+            <span class="potion-bubble bubble-three"></span>
+          </div>
+          <span id="potionChip" class="quest-chip">Picture Potion</span>
+          <h3 id="potionTitle">Draw a rainbow rocket</h3>
+          <p id="potionPrompt">Mix the potion for a new silly thing to draw.</p>
+          <button id="guideButton" class="soft-action" type="button">Add Guide</button>
+        </aside>
+      </div>
+
+      <div class="tutorial-panel" aria-labelledby="tutorialsTitle">
+        <div class="panel-heading">
+          <div>
+            <span class="section-kicker">60 drawing lessons</span>
+            <h3 id="tutorialsTitle">Step-by-Step Drawing</h3>
+          </div>
+          <div class="tutorial-tools">
+            <label class="search-box tutorial-search" for="tutorialSearch">
+              <span class="search-icon" aria-hidden="true"></span>
+              <input id="tutorialSearch" type="search" placeholder="Search tutorials">
+            </label>
+            <span class="mini-count"><strong id="tutorialCount">60</strong> lessons</span>
+          </div>
+        </div>
+        <article class="tutorial-spotlight" id="tutorialSpotlight" aria-live="polite"></article>
+        <div class="tutorial-grid" id="tutorialGrid"></div>
+      </div>
+    </section>
+
+    <section class="cupcake-section" id="quantum-cupcake" aria-labelledby="cupcakeTitle">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">Quantum cupcake creation</span>
+          <h2 id="cupcakeTitle">Quantum Cupcake Lab</h2>
+          <p>Spin frosting colors, toppings, and sprinkle states to make a cute cupcake creation.</p>
+        </div>
+        <div class="studio-actions">
+          <button id="entangleCupcakeButton" class="primary-action" type="button">
+            <span class="spark-icon" aria-hidden="true"></span>
+            <span>Entangle</span>
+          </button>
+          <button id="saveCupcakeButton" class="soft-action" type="button">Save Pixel</button>
+        </div>
+      </div>
+      <div class="cupcake-lab">
+        <canvas id="cupcakeCanvas" class="cupcake-canvas" width="360" height="260" aria-label="Animated quantum cupcake creation"></canvas>
+        <div class="cupcake-controls">
+          <h3 id="cupcakeName">Rainbow Sprinkle Cupcake</h3>
+          <p id="cupcakeDescription">Tap Entangle to generate a surprise cupcake, then save a cupcake pixel to the drawing board.</p>
+          <div class="cupcake-buttons" id="cupcakeButtons"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stem-section" id="stem-lab" aria-labelledby="stemTitle">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">100 playable STEM builds</span>
+          <h2 id="stemTitle">STEM Builder Lab</h2>
+          <p>Pick a challenge, tap parts onto the build board, test the design, and earn pixels for building.</p>
+        </div>
+        <div class="studio-actions">
+          <button id="randomStemButton" class="primary-action" type="button">
+            <span class="spark-icon" aria-hidden="true"></span>
+            <span>Random Build</span>
+          </button>
+          <button id="testStemButton" class="soft-action" type="button">Test Build</button>
+          <button id="clearStemButton" class="soft-action" type="button">Clear</button>
+        </div>
+      </div>
+
+      <div class="stem-lab">
+        <div class="stem-play">
+          <canvas id="stemCanvas" class="stem-canvas" width="540" height="300" aria-label="Tap to build STEM challenge"></canvas>
+          <div class="stem-tools" id="stemTools" aria-label="STEM build tools"></div>
+        </div>
+        <aside class="stem-challenge" aria-labelledby="stemChallengeTitle">
+          <span id="stemBadge" class="quest-chip">Engineering</span>
+          <h3 id="stemChallengeTitle">Build a bridge for 5 blocks</h3>
+          <p id="stemChallengeText">Use blocks and ramps to cross the river line.</p>
+          <div class="stem-meter">
+            <span id="stemPieceCount">0 parts</span>
+            <span id="stemGoalCount">Goal 6</span>
+          </div>
+        </aside>
+      </div>
+
+      <div class="library-tools stem-library-tools">
+        <label class="search-box" for="stemSearch">
+          <span class="search-icon" aria-hidden="true"></span>
+          <input id="stemSearch" type="search" placeholder="Search STEM builds">
+        </label>
+        <div class="library-counts">
+          <span><strong id="stemCount">100</strong> STEM activities</span>
+          <span><strong id="stemBuiltCount">0</strong> parts placed</span>
+        </div>
+      </div>
+      <div class="stem-grid" id="stemGrid"></div>
+    </section>
+
+    <section class="library-section" id="games" aria-labelledby="gamesTitle">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">100 different games</span>
+          <h2 id="gamesTitle">Game Galaxy</h2>
+          <p>Short literacy, math, movement, story, calm, and feelings games for at-home or classroom play.</p>
+        </div>
+        <button id="surpriseGameButton" class="primary-action" type="button">
+          <span class="spark-icon" aria-hidden="true"></span>
+          <span>Surprise Me</span>
+        </button>
+      </div>
+
+      <div class="library-tools">
+        <label class="search-box" for="gameSearch">
+          <span class="search-icon" aria-hidden="true"></span>
+          <input id="gameSearch" type="search" placeholder="Search games">
+        </label>
+        <div class="library-counts">
+          <span><strong id="gameCount">100</strong> games</span>
+          <span><strong id="movementCount">0</strong> offline movement</span>
+        </div>
+      </div>
+
+      <div class="filter-row" id="gameFilters" aria-label="Game filters"></div>
+      <article class="spotlight-card" id="gameSpotlight" aria-live="polite"></article>
+      <div class="game-library" id="gameLibrary"></div>
+    </section>
+
+    <section class="printables-section" id="printables" aria-labelledby="printablesTitle">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">Printable deck</span>
+          <h2 id="printablesTitle">500 Activity Cards</h2>
+          <p>Print-ready cards for phonics, math, movement, calm resets, feelings practice, and creative play.</p>
+        </div>
+        <button id="printButton" class="primary-action" type="button">
+          <span class="print-icon" aria-hidden="true"></span>
+          <span>Print 500</span>
+        </button>
+      </div>
+
+      <div class="print-tools">
+        <label class="select-box" for="cardCategoryFilter">
+          <span>Deck</span>
+          <select id="cardCategoryFilter">
+            <option value="all">All categories</option>
+          </select>
+        </label>
+        <button id="shuffleCardsButton" class="soft-action" type="button">
+          <span class="spark-icon" aria-hidden="true"></span>
+          <span>Shuffle Preview</span>
+        </button>
+        <span class="deck-count"><strong id="cardCount">500</strong> cards ready</span>
+      </div>
+
+      <div class="print-card-preview" id="printCardPreview" aria-live="polite"></div>
+      <div class="print-deck-grid" id="printDeck" aria-label="Full printable 500-card deck"></div>
+    </section>
+  </div>
+
+  <div class="break-overlay is-hidden" id="breakOverlay" role="dialog" aria-modal="true" aria-labelledby="breakTitle">
+    <div class="break-card">
+      <div class="break-visual" id="breakVisual" aria-hidden="true">
+        <span></span>
+      </div>
+      <h2 id="breakTitle">Move Break</h2>
+      <p id="breakText">Rocket reaches: stretch up high 6 times.</p>
+      <div class="break-timer" id="breakTimer">20</div>
+      <div class="break-actions">
+        <button id="startBreakButton" class="primary-action" type="button">Start</button>
+        <button id="doneBreakButton" class="soft-action" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="auth-overlay is-hidden" id="authOverlay" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <form class="auth-card" id="authForm">
+      <h2 id="authTitle">Pixel Login</h2>
+      <p>Use a grown-up helper. This saves progress in this browser database.</p>
+      <label>
+        Player name
+        <input id="usernameInput" name="username" autocomplete="username" required maxlength="24">
+      </label>
+      <label>
+        Secret word
+        <input id="passwordInput" name="password" type="password" autocomplete="current-password" required minlength="3" maxlength="48">
+      </label>
+      <p id="authMessage" class="auth-message" aria-live="polite">New names create a local account.</p>
+      <div class="break-actions">
+        <button id="authSubmitButton" class="primary-action" type="submit">Save Login</button>
+        <button id="authCloseButton" class="soft-action" type="button">Close</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

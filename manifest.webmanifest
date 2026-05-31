@@ -1,0 +1,19 @@
+{
+  "name": "Zemira's Pixels",
+  "short_name": "ZemiraPixels",
+  "description": "Short playful quests plus drawing, STEM builds, 100 educational games, and 500 printable activity cards for early learners.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff6df",
+  "theme_color": "#214d5b",
+  "icons": [
+    {
+      "src": "assets/zemira-logo.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
