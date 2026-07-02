@@ -66,7 +66,7 @@
         <nav class="mode-strip" aria-label="Quest modes">
           <button class="mode-button is-active" type="button" data-mode="letters">
             <span class="mode-glyph glyph-letter" aria-hidden="true">A</span>
-            <span>Letters</span>
+            <span>Reading</span>
           </button>
           <button class="mode-button" type="button" data-mode="numbers">
             <span class="mode-glyph glyph-number" aria-hidden="true">3</span>
@@ -89,6 +89,12 @@
             <span>Calm</span>
           </button>
         </nav>
+
+        <div class="grade-strip" aria-label="Grade level">
+          <button class="grade-button is-active" type="button" data-grade-level="grade1">1st Grade</button>
+          <button class="grade-button" type="button" data-grade-level="grade2">2nd Grade</button>
+          <span id="gradeGoal">Short vowels, sight words, adding and subtracting within 20.</span>
+        </div>
 
         <div class="quest-frame">
           <div class="quest-meta">
@@ -160,7 +166,7 @@
         <div>
           <span class="section-kicker">Drawing toy</span>
           <h2 id="studioTitle">Picture Potion Studio</h2>
-          <p>Tap-paint pixels, mix a potion for a surprise drawing idea, or follow an easy step-by-step lesson.</p>
+          <p>Draw with regular brushes, mix a potion for a surprise idea, or follow a smooth step-by-step lesson.</p>
         </div>
         <div class="studio-actions">
           <button id="potionButton" class="primary-action potion-action" type="button">
@@ -177,8 +183,41 @@
 
       <div class="studio-board-wrap">
         <div class="drawing-zone">
-          <canvas id="studioCanvas" class="studio-canvas" width="320" height="240" aria-label="Tap to paint pixels"></canvas>
-          <div class="palette-grid" id="studioPalette" aria-label="Pixel paint colors"></div>
+          <canvas id="studioCanvas" class="studio-canvas" width="640" height="480" aria-label="Draw with smooth brushes"></canvas>
+          <div class="studio-toolbox">
+            <div class="toolbox-heading">
+              <strong>Paint Studio</strong>
+              <span>Brushes, colors, shapes, and save tools</span>
+            </div>
+            <div class="quick-action-row" aria-label="Canvas actions">
+              <button id="undoStudioButton" class="tool-pill" type="button">Undo</button>
+              <button id="downloadStudioButton" class="tool-pill" type="button">PNG</button>
+            </div>
+            <div class="brush-tools" aria-label="Brush tools">
+              <button id="brushButton" class="tool-pill is-active" type="button" data-brush-tool="brush">Brush</button>
+              <button class="tool-pill" type="button" data-brush-tool="marker">Marker</button>
+              <button class="tool-pill" type="button" data-brush-tool="highlighter">Glow</button>
+              <button id="eraserButton" class="tool-pill" type="button" data-brush-tool="eraser">Eraser</button>
+            </div>
+            <div class="brush-size-grid" aria-label="Brush sizes">
+              <button class="tool-pill" type="button" data-brush-size="6">Small</button>
+              <button class="tool-pill is-active" type="button" data-brush-size="12">Medium</button>
+              <button class="tool-pill" type="button" data-brush-size="22">Big</button>
+            </div>
+            <label class="custom-color" for="customStudioColor">
+              <span>Custom</span>
+              <input id="customStudioColor" type="color" value="#f26f5b">
+            </label>
+            <div class="palette-grid" id="studioPalette" aria-label="Brush colors"></div>
+            <div class="stamp-tools" aria-label="Canvas stickers and shapes">
+              <button class="tool-pill" type="button" data-stamp="star">Star</button>
+              <button class="tool-pill" type="button" data-stamp="heart">Heart</button>
+              <button class="tool-pill" type="button" data-stamp="circle">Circle</button>
+              <button class="tool-pill" type="button" data-stamp="square">Square</button>
+              <button class="tool-pill" type="button" data-stamp="label">Label</button>
+            </div>
+            <div class="background-tools" id="studioBackgrounds" aria-label="Canvas background colors"></div>
+          </div>
         </div>
 
         <aside class="potion-panel" aria-labelledby="potionTitle">
@@ -191,7 +230,8 @@
           <span id="potionChip" class="quest-chip">Picture Potion</span>
           <h3 id="potionTitle">Draw a rainbow rocket</h3>
           <p id="potionPrompt">Mix the potion for a new silly thing to draw.</p>
-          <button id="guideButton" class="soft-action" type="button">Add Guide</button>
+          <ol id="potionSteps" class="potion-steps"></ol>
+          <button id="guideButton" class="soft-action" type="button">Show Smooth Guide</button>
         </aside>
       </div>
 

@@ -366,6 +366,137 @@ function buildPrintableCards() {
 const gameLibrary = buildGameLibrary();
 const printableCards = buildPrintableCards();
 
+const gradeGoals = {
+  grade1: "Short vowels, sight words, adding and subtracting within 20.",
+  grade2: "Long vowels, prefixes, place value, skip counting, and two-digit math."
+};
+
+const readingQuestionsByGrade = {
+  grade1: [
+    {
+      title: "Read the picture word: bee",
+      prompt: "Look at the picture, then tap the word bee.",
+      chip: "1st Grade Reading",
+      answer: "bee",
+      success: "Bee is the matching word. Reading pixel earned.",
+      choices: [
+        { value: "bee", label: "bee", sprite: "bee" },
+        { value: "see", label: "see", text: "see" },
+        { value: "tree", label: "tree", text: "tree" },
+        { value: "book", label: "book", sprite: "book" }
+      ]
+    },
+    {
+      title: "Find the short a word",
+      prompt: "Short a sounds like the a in cat.",
+      chip: "1st Grade Phonics",
+      answer: "cat",
+      success: "Cat has the short a sound. Pixel earned.",
+      choices: [
+        { value: "cat", label: "cat", sprite: "cat" },
+        { value: "sun", label: "sun", sprite: "sun" },
+        { value: "fish", label: "fish", sprite: "fish" },
+        { value: "moon", label: "moon", sprite: "moon" }
+      ]
+    },
+    {
+      title: "Pick the sight word",
+      prompt: "Which word completes this sentence: I can ___?",
+      chip: "1st Grade Sight Words",
+      answer: "jump",
+      success: "I can jump. Sight word practice pixel earned.",
+      choices: [
+        { value: "jump", label: "jump", text: "jump" },
+        { value: "blue", label: "blue", text: "blue" },
+        { value: "three", label: "three", text: "three" },
+        { value: "under", label: "under", text: "under" }
+      ]
+    },
+    {
+      title: "Which sentence starts correctly?",
+      prompt: "A sentence starts with a capital letter.",
+      chip: "1st Grade Sentences",
+      answer: "She can read.",
+      success: "Yes. She starts with a capital letter.",
+      choices: [
+        { value: "She can read.", label: "She can read.", text: "She" },
+        { value: "she can read.", label: "she can read.", text: "she" },
+        { value: "can she read", label: "can she read", text: "can" },
+        { value: "read she can", label: "read she can", text: "read" }
+      ]
+    }
+  ],
+  grade2: [
+    {
+      title: "Find the long a word",
+      prompt: "Long a says its name, like cake.",
+      chip: "2nd Grade Phonics",
+      answer: "cake",
+      success: "Cake has the long a sound. Pixel earned.",
+      choices: [
+        { value: "cake", label: "cake", text: "cake" },
+        { value: "cat", label: "cat", sprite: "cat" },
+        { value: "map", label: "map", text: "map" },
+        { value: "hat", label: "hat", text: "hat" }
+      ]
+    },
+    {
+      title: "Choose the compound word",
+      prompt: "A compound word joins two smaller words.",
+      chip: "2nd Grade Words",
+      answer: "sunset",
+      success: "Sun plus set makes sunset. Compound word pixel earned.",
+      choices: [
+        { value: "sunset", label: "sunset", text: "sun + set" },
+        { value: "sunny", label: "sunny", text: "sunny" },
+        { value: "star", label: "star", sprite: "star" },
+        { value: "yellow", label: "yellow", text: "yellow" }
+      ]
+    },
+    {
+      title: "What does unhappy mean?",
+      prompt: "The prefix un- can mean not.",
+      chip: "2nd Grade Vocabulary",
+      answer: "not happy",
+      success: "Unhappy means not happy. Vocabulary pixel earned.",
+      choices: [
+        { value: "not happy", label: "not happy", text: "un = not" },
+        { value: "very happy", label: "very happy", text: "very" },
+        { value: "happy again", label: "happy again", text: "again" },
+        { value: "too happy", label: "too happy", text: "too" }
+      ]
+    },
+    {
+      title: "Pick the ending mark",
+      prompt: "Did you see the moon",
+      chip: "2nd Grade Sentences",
+      answer: "?",
+      success: "A question ends with a question mark.",
+      choices: [
+        { value: "?", label: "?", text: "?" },
+        { value: ".", label: ".", text: "." },
+        { value: "!", label: "!", text: "!" },
+        { value: ",", label: ",", text: "," }
+      ]
+    }
+  ]
+};
+
+const mathQuestionsByGrade = {
+  grade1: [
+    { title: "What is 7 + 5?", prompt: "Count on from 7: 8, 9, 10, 11, 12.", chip: "1st Grade Math", answer: 12, choices: [12, 11, 13, 10] },
+    { title: "What is 14 - 6?", prompt: "Take away 6 and count what is left.", chip: "1st Grade Math", answer: 8, choices: [8, 7, 9, 6] },
+    { title: "Which number is ten and four ones?", prompt: "Ten plus four ones makes 14.", chip: "1st Grade Place Value", answer: 14, choices: [14, 41, 10, 4] },
+    { title: "Skip count: 2, 4, 6, ___", prompt: "Count by twos.", chip: "1st Grade Patterns", answer: 8, choices: [8, 7, 10, 6] }
+  ],
+  grade2: [
+    { title: "What is 23 + 14?", prompt: "Add tens, then ones: 20 + 10 and 3 + 4.", chip: "2nd Grade Addition", answer: 37, choices: [37, 36, 47, 27] },
+    { title: "What is 52 - 20?", prompt: "Subtract two tens from 52.", chip: "2nd Grade Subtraction", answer: 32, choices: [32, 42, 30, 72] },
+    { title: "Which number is 4 tens and 6 ones?", prompt: "Place value helps us read bigger numbers.", chip: "2nd Grade Place Value", answer: 46, choices: [46, 64, 40, 406] },
+    { title: "Skip count: 35, 40, ___", prompt: "Count by fives.", chip: "2nd Grade Patterns", answer: 45, choices: [45, 44, 50, 30] }
+  ]
+};
+
 const potionAdjectives = [
   "rainbow",
   "sleepy",
@@ -405,17 +536,17 @@ const potionSubjects = [
 ];
 
 const tutorialSubjects = [
-  { name: "Rocket", guide: "rocket", group: "Space", thumb: "RO", steps: ["Draw a tall triangle nose.", "Add a rectangle body.", "Draw two side fins.", "Add a round window.", "Color fire pixels underneath."] },
+  { name: "Rocket", guide: "rocket", group: "Space", thumb: "RO", steps: ["Draw a tall triangle nose.", "Add a long rectangle body.", "Draw two side fins.", "Add a round window.", "Color smooth fire underneath."] },
   { name: "Star", guide: "star", group: "Space", thumb: "ST", steps: ["Draw a tiny top point.", "Add two side points.", "Draw two lower points.", "Connect the middle lines.", "Color it bright yellow."] },
   { name: "Flower", guide: "flower", group: "Nature", thumb: "FL", steps: ["Draw a round middle.", "Add petals around it.", "Draw a straight stem.", "Add two leaves.", "Color each petal a new color."] },
   { name: "Cat Face", guide: "face", group: "Animals", thumb: "CF", steps: ["Draw a circle face.", "Add two triangle ears.", "Draw two dot eyes.", "Add a tiny nose and smile.", "Draw whiskers on both sides."] },
   { name: "Happy Sun", guide: "sun", group: "Sky", thumb: "SU", steps: ["Draw a big circle.", "Add short rays around it.", "Draw two dot eyes.", "Add a curved smile.", "Color the rays orange."] },
   { name: "Fish", guide: "fish", group: "Animals", thumb: "FI", steps: ["Draw a long oval body.", "Add a triangle tail.", "Draw one dot eye.", "Add top and bottom fins.", "Color scales in a pattern."] },
   { name: "Butterfly", guide: "butterfly", group: "Nature", thumb: "BU", steps: ["Draw a skinny body.", "Add two big top wings.", "Add two small bottom wings.", "Draw antenna lines.", "Fill wings with dots."] },
-  { name: "Robot", guide: "robot", group: "Play", thumb: "RB", steps: ["Draw a square head.", "Add a rectangle body.", "Draw stick arms.", "Add blocky legs.", "Give it button pixels."] },
+  { name: "Robot", guide: "robot", group: "Play", thumb: "RB", steps: ["Draw a square head.", "Add a rectangle body.", "Draw stick arms.", "Add blocky legs.", "Give it round buttons."] },
   { name: "House", guide: "house", group: "Places", thumb: "HO", steps: ["Draw a square wall.", "Add a triangle roof.", "Draw a door.", "Add two windows.", "Color a path to the door."] },
   { name: "Tree", guide: "tree", group: "Nature", thumb: "TR", steps: ["Draw a brown trunk.", "Add a round treetop.", "Add two branch lines.", "Draw fruit or dots.", "Color grass underneath."] },
-  { name: "Cupcake", guide: "cupcake", group: "Food", thumb: "CU", steps: ["Draw a wrapper cup.", "Add frosting on top.", "Draw a cherry dot.", "Add wrapper stripes.", "Sprinkle tiny pixels."] },
+  { name: "Cupcake", guide: "cupcake", group: "Food", thumb: "CU", steps: ["Draw a wrapper cup.", "Add frosting on top.", "Draw a cherry dot.", "Add wrapper stripes.", "Sprinkle tiny dots."] },
   { name: "Turtle", guide: "turtle", group: "Animals", thumb: "TU", steps: ["Draw a round shell.", "Add a small head.", "Draw four little feet.", "Add a tiny tail.", "Make shell pattern squares."] },
   { name: "Rainbow", guide: "rainbow", group: "Sky", thumb: "RA", steps: ["Draw one big arch.", "Draw two smaller arches.", "Add little clouds.", "Color each stripe.", "Put a star nearby."] },
   { name: "Moon", guide: "moon", group: "Sky", thumb: "MO", steps: ["Draw a big curve.", "Draw a smaller inner curve.", "Close the crescent points.", "Add little stars.", "Color the moon soft yellow."] },
@@ -524,6 +655,7 @@ const stemTools = [
 
 const state = {
   mode: "letters",
+  gradeLevel: "grade1",
   stars: 0,
   earnedPixels: 0,
   streak: 0,
@@ -541,6 +673,10 @@ const state = {
   cardFilter: "all",
   cardPreviewSeed: 0,
   studioColor: "#f26f5b",
+  studioBackground: "#fffaf0",
+  studioBrushSize: 12,
+  studioTool: "brush",
+  studioDrawing: null,
   studioPixels: [],
   currentPotion: null,
   currentTutorial: null,
@@ -570,6 +706,7 @@ const elements = {
   questChip: document.querySelector("#questChip"),
   feedbackText: document.querySelector("#feedbackText"),
   sessionTimer: document.querySelector("#sessionTimer"),
+  gradeGoal: document.querySelector("#gradeGoal"),
   worldCanvas: document.querySelector("#worldCanvas"),
   nextButton: document.querySelector("#nextButton"),
   moveButton: document.querySelector("#moveButton"),
@@ -602,12 +739,20 @@ const elements = {
   shuffleCardsButton: document.querySelector("#shuffleCardsButton"),
   studioCanvas: document.querySelector("#studioCanvas"),
   studioPalette: document.querySelector("#studioPalette"),
+  studioBackgrounds: document.querySelector("#studioBackgrounds"),
+  customStudioColor: document.querySelector("#customStudioColor"),
+  brushToolButtons: document.querySelectorAll("[data-brush-tool]"),
+  brushSizeButtons: document.querySelectorAll("[data-brush-size]"),
+  stampButtons: document.querySelectorAll("[data-stamp]"),
+  undoStudioButton: document.querySelector("#undoStudioButton"),
+  downloadStudioButton: document.querySelector("#downloadStudioButton"),
   sparkleStudioButton: document.querySelector("#sparkleStudioButton"),
   clearStudioButton: document.querySelector("#clearStudioButton"),
   potionButton: document.querySelector("#potionButton"),
   potionChip: document.querySelector("#potionChip"),
   potionTitle: document.querySelector("#potionTitle"),
   potionPrompt: document.querySelector("#potionPrompt"),
+  potionSteps: document.querySelector("#potionSteps"),
   guideButton: document.querySelector("#guideButton"),
   tutorialSearch: document.querySelector("#tutorialSearch"),
   tutorialCount: document.querySelector("#tutorialCount"),
@@ -639,7 +784,8 @@ const elements = {
   breakTimer: document.querySelector("#breakTimer"),
   startBreakButton: document.querySelector("#startBreakButton"),
   doneBreakButton: document.querySelector("#doneBreakButton"),
-  modeButtons: document.querySelectorAll(".mode-button")
+  modeButtons: document.querySelectorAll(".mode-button"),
+  gradeButtons: document.querySelectorAll("[data-grade-level]")
 };
 
 const ctx = elements.worldCanvas.getContext("2d");
@@ -682,7 +828,12 @@ function loadStudio() {
   try {
     const saved = JSON.parse(localStorage.getItem(STUDIO_STORAGE_KEY) || "{}");
     state.studioColor = saved.color || state.studioColor;
-    state.studioPixels = Array.isArray(saved.pixels) ? saved.pixels.slice(0, 192) : [];
+    state.studioBackground = saved.background || state.studioBackground;
+    state.studioBrushSize = Number.isFinite(saved.brushSize) ? saved.brushSize : state.studioBrushSize;
+    state.studioTool = ["brush", "marker", "highlighter", "eraser"].includes(saved.tool) ? saved.tool : "brush";
+    state.currentPotion = saved.currentPotion || state.currentPotion;
+    state.currentTutorial = drawingTutorials.find((tutorial) => tutorial.id === saved.currentTutorialId) || state.currentTutorial;
+    state.studioPixels = Array.isArray(saved.pixels) ? saved.pixels.slice(-180) : [];
   } catch {
     state.studioPixels = [];
   }
@@ -691,7 +842,12 @@ function loadStudio() {
 function saveStudio() {
   localStorage.setItem(STUDIO_STORAGE_KEY, JSON.stringify({
     color: state.studioColor,
-    pixels: state.studioPixels
+    background: state.studioBackground,
+    brushSize: state.studioBrushSize,
+    tool: state.studioTool,
+    pixels: state.studioPixels,
+    currentPotion: state.currentPotion,
+    currentTutorialId: state.currentTutorial?.id || null
   }));
   saveCurrentUserProfile();
 }
@@ -775,6 +931,7 @@ function putUserRecord(record) {
 
 function getProfileSnapshot() {
   return {
+    gradeLevel: state.gradeLevel,
     stars: state.stars,
     earnedPixels: state.earnedPixels,
     streak: state.streak,
@@ -782,6 +939,9 @@ function getProfileSnapshot() {
     pieces: state.pieces,
     muted: state.muted,
     studioColor: state.studioColor,
+    studioBackground: state.studioBackground,
+    studioBrushSize: state.studioBrushSize,
+    studioTool: state.studioTool,
     studioPixels: state.studioPixels,
     cupcake: state.cupcake,
     currentStemId: state.currentStem?.id || null,
@@ -793,6 +953,7 @@ function getProfileSnapshot() {
 }
 
 function applyProfileSnapshot(profile = {}) {
+  state.gradeLevel = profile.gradeLevel === "grade2" ? "grade2" : "grade1";
   state.stars = Number.isFinite(profile.stars) ? profile.stars : 0;
   state.earnedPixels = Number.isFinite(profile.earnedPixels) ? profile.earnedPixels : (Array.isArray(profile.pieces) ? profile.pieces.length : 0);
   state.streak = Number.isFinite(profile.streak) ? profile.streak : 0;
@@ -800,7 +961,10 @@ function applyProfileSnapshot(profile = {}) {
   state.pieces = Array.isArray(profile.pieces) ? profile.pieces.slice(0, 24) : [];
   state.muted = Boolean(profile.muted);
   state.studioColor = profile.studioColor || state.studioColor;
-  state.studioPixels = Array.isArray(profile.studioPixels) ? profile.studioPixels.slice(0, 192) : [];
+  state.studioBackground = profile.studioBackground || state.studioBackground;
+  state.studioBrushSize = Number.isFinite(profile.studioBrushSize) ? profile.studioBrushSize : state.studioBrushSize;
+  state.studioTool = ["brush", "marker", "highlighter", "eraser"].includes(profile.studioTool) ? profile.studioTool : "brush";
+  state.studioPixels = Array.isArray(profile.studioPixels) ? profile.studioPixels.slice(-180) : [];
   state.cupcake = profile.cupcake || state.cupcake;
   state.currentStem = stemActivities.find((activity) => activity.id === profile.currentStemId) || state.currentStem;
   state.stemTool = profile.stemTool || state.stemTool;
@@ -889,6 +1053,7 @@ async function handleAuthSubmit(event) {
   applyProfileSnapshot(record.profile);
   updateAccountUi();
   updateStats();
+  renderBrushControls();
   renderStudioPalette();
   drawStudio();
   renderPotion();
@@ -947,12 +1112,56 @@ function makeCountSprite(count) {
   return sprite;
 }
 
+function makeWordVisual(text, accent = "#fff3a8") {
+  const visual = document.createElement("div");
+  visual.className = "word-sprite";
+  visual.style.setProperty("--word-bg", accent);
+  visual.textContent = text;
+  visual.setAttribute("aria-hidden", "true");
+  return visual;
+}
+
+function makeMathVisual(value) {
+  const visual = document.createElement("div");
+  visual.className = "math-sprite";
+  visual.setAttribute("aria-hidden", "true");
+
+  const number = document.createElement("strong");
+  number.textContent = value;
+  visual.append(number);
+
+  const groups = document.createElement("span");
+  groups.className = "math-groups";
+  const tens = Math.floor(Number(value) / 10);
+  const ones = Number(value) % 10;
+
+  for (let index = 0; index < Math.min(tens, 6); index += 1) {
+    const ten = document.createElement("i");
+    ten.className = "ten-bar";
+    groups.append(ten);
+  }
+
+  for (let index = 0; index < Math.min(ones, 9); index += 1) {
+    const one = document.createElement("i");
+    one.className = "one-dot";
+    groups.append(one);
+  }
+
+  visual.append(groups);
+  return visual;
+}
+
 function makeSwatch(color) {
   const swatch = document.createElement("div");
   swatch.className = "swatch-sprite";
   swatch.style.setProperty("--swatch", color);
   swatch.setAttribute("aria-hidden", "true");
   return swatch;
+}
+
+function makeLearningVisual(choice) {
+  if (choice.sprite) return makeSprite(choice.sprite);
+  return makeWordVisual(choice.text || choice.label, choice.accent || "#fff3a8");
 }
 
 function makeStoryVisual(item) {
@@ -1022,6 +1231,15 @@ function updateModeButtons() {
   });
 }
 
+function updateGradeButtons() {
+  elements.gradeButtons.forEach((button) => {
+    const active = button.dataset.gradeLevel === state.gradeLevel;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+  elements.gradeGoal.textContent = gradeGoals[state.gradeLevel];
+}
+
 function setFeedback(message) {
   elements.feedbackText.textContent = message;
 }
@@ -1078,6 +1296,7 @@ function addWorldPiece() {
 
 function bumpPixelCounter() {
   const stat = elements.pixelCount.closest(".stat");
+  if (!stat) return;
   stat.classList.remove("is-bumping");
   window.requestAnimationFrame(() => {
     stat.classList.add("is-bumping");
@@ -1112,30 +1331,30 @@ function miss(correctLabel) {
 }
 
 function renderLetters() {
-  const question = pickRandom(letterQuestions);
+  const question = pickRandom(readingQuestionsByGrade[state.gradeLevel] || readingQuestionsByGrade.grade1);
   state.current = question;
   clearBoard();
   setQuest({
-    title: `Find the picture that starts with ${question.letter}`,
-    prompt: "One small choice, one bright pixel.",
-    chip: "Letter Quest"
+    title: question.title,
+    prompt: question.prompt,
+    chip: question.chip
   });
   setFeedback("Pick a tile when you are ready.");
 
   shuffle(question.choices).forEach((choice) => {
     const tile = makeTile({
       label: choice.label,
-      value: choice.id,
-      visual: makeSprite(choice.sprite),
+      value: choice.value,
+      visual: makeLearningVisual(choice),
       onPick: (button, value) => {
         if (button.disabled) return;
         disableTiles();
         if (value === question.answer) {
           button.classList.add("is-correct");
-          reward(`${choice.label} starts with ${question.letter}. Pixel earned.`);
+          reward(question.success);
         } else {
           button.classList.add("is-wrong");
-          const answer = question.choices.find((item) => item.id === question.answer);
+          const answer = question.choices.find((item) => item.value === question.answer);
           markCorrect(question.answer);
           miss(answer.label);
         }
@@ -1146,17 +1365,16 @@ function renderLetters() {
 }
 
 function renderNumbers() {
-  const left = 1 + Math.floor(Math.random() * 5);
-  const right = 1 + Math.floor(Math.random() * 5);
-  const answer = left + right;
-  const choices = shuffle([answer, answer + 1, Math.max(1, answer - 1), answer + 2]).slice(0, 4);
+  const question = pickRandom(mathQuestionsByGrade[state.gradeLevel] || mathQuestionsByGrade.grade1);
+  const answer = question.answer;
+  const choices = shuffle(question.choices).slice(0, 4);
 
   state.current = { answer };
   clearBoard();
   setQuest({
-    title: `Which tile shows ${left} + ${right}?`,
-    prompt: "Count the bright blocks.",
-    chip: "Number Quest"
+    title: question.title,
+    prompt: question.prompt,
+    chip: question.chip
   });
   setFeedback("Pick a tile when you are ready.");
 
@@ -1164,13 +1382,13 @@ function renderNumbers() {
     const tile = makeTile({
       label: `${count}`,
       value: String(count),
-      visual: makeCountSprite(count),
+      visual: makeMathVisual(count),
       onPick: (button, value) => {
         if (button.disabled) return;
         disableTiles();
         if (Number(value) === answer) {
           button.classList.add("is-correct");
-          reward(`${left} plus ${right} is ${answer}. Pixel earned.`);
+          reward(`${question.title.replace("?", "")} is ${answer}. Math pixel earned.`);
         } else {
           button.classList.add("is-wrong");
           markCorrect(String(answer));
@@ -1325,6 +1543,7 @@ function renderCalm() {
 
 function renderQuest() {
   updateModeButtons();
+  updateGradeButtons();
 
   if (state.mode === "letters") renderLetters();
   if (state.mode === "numbers") renderNumbers();
@@ -1643,52 +1862,220 @@ function renderResourceSystems() {
 }
 
 function drawStudio() {
-  const cols = 16;
-  const rows = 12;
-  const cell = 20;
-
   studioCtx.clearRect(0, 0, elements.studioCanvas.width, elements.studioCanvas.height);
-  studioCtx.fillStyle = "#fffaf0";
+  studioCtx.fillStyle = state.studioBackground;
   studioCtx.fillRect(0, 0, elements.studioCanvas.width, elements.studioCanvas.height);
 
-  state.studioPixels.forEach((pixel) => {
-    studioCtx.fillStyle = pixel.color;
-    studioCtx.fillRect(pixel.x * cell, pixel.y * cell, cell, cell);
-  });
-
-  studioCtx.strokeStyle = "rgba(23, 32, 42, 0.22)";
-  studioCtx.lineWidth = 1;
-  for (let x = 0; x <= cols; x += 1) {
+  studioCtx.fillStyle = "rgba(140, 199, 255, 0.12)";
+  for (let x = 26; x < elements.studioCanvas.width; x += 54) {
     studioCtx.beginPath();
-    studioCtx.moveTo(x * cell, 0);
-    studioCtx.lineTo(x * cell, rows * cell);
-    studioCtx.stroke();
+    studioCtx.arc(x, 28, 2.4, 0, Math.PI * 2);
+    studioCtx.fill();
   }
-  for (let y = 0; y <= rows; y += 1) {
-    studioCtx.beginPath();
-    studioCtx.moveTo(0, y * cell);
-    studioCtx.lineTo(cols * cell, y * cell);
-    studioCtx.stroke();
+
+  state.studioPixels.filter((mark) => mark.kind === "guide").forEach(drawStudioMark);
+  state.studioPixels.filter((mark) => mark.kind !== "guide").forEach(drawStudioMark);
+}
+
+function getStudioPoint(clientX, clientY) {
+  const rect = elements.studioCanvas.getBoundingClientRect();
+  return {
+    x: clamp(((clientX - rect.left) / rect.width) * elements.studioCanvas.width, 0, elements.studioCanvas.width),
+    y: clamp(((clientY - rect.top) / rect.height) * elements.studioCanvas.height, 0, elements.studioCanvas.height)
+  };
+}
+
+function startStudioStroke(clientX, clientY) {
+  const point = getStudioPoint(clientX, clientY);
+  const stroke = {
+    kind: "stroke",
+    tool: state.studioTool,
+    color: state.studioColor,
+    size: state.studioBrushSize,
+    points: [point]
+  };
+
+  state.studioDrawing = stroke;
+  state.studioPixels.push(stroke);
+  state.studioPixels = state.studioPixels.slice(-180);
+  drawStudio();
+  tone(360 + point.x * 0.08, 0.04);
+}
+
+function extendStudioStroke(clientX, clientY) {
+  if (!state.studioDrawing) return;
+
+  const point = getStudioPoint(clientX, clientY);
+  const points = state.studioDrawing.points;
+  const last = points[points.length - 1];
+  const distance = Math.hypot(point.x - last.x, point.y - last.y);
+
+  if (distance < 1.4) return;
+  points.push(point);
+  drawStudio();
+}
+
+function finishStudioStroke() {
+  if (!state.studioDrawing) return;
+  state.studioDrawing = null;
+  saveStudio();
+}
+
+function drawStudioMark(mark) {
+  if (mark.kind === "guide") {
+    drawGuideShape(mark.guide, mark.color);
+    return;
+  }
+
+  if (Array.isArray(mark.points)) {
+    drawSmoothStroke(mark);
+    return;
+  }
+
+  if (mark.kind === "stamp") {
+    drawStudioStamp(mark);
+    return;
+  }
+
+  if (Number.isFinite(mark.x) && Number.isFinite(mark.y)) {
+    drawLegacySoftDot(mark);
   }
 }
 
-function paintStudioAt(clientX, clientY) {
-  const rect = elements.studioCanvas.getBoundingClientRect();
-  const x = Math.floor(((clientX - rect.left) / rect.width) * 16);
-  const y = Math.floor(((clientY - rect.top) / rect.height) * 12);
+function drawSmoothStroke(stroke) {
+  const points = stroke.points || [];
+  if (!points.length) return;
 
-  if (x < 0 || x > 15 || y < 0 || y > 11) return;
+  studioCtx.save();
+  studioCtx.lineCap = "round";
+  studioCtx.lineJoin = "round";
+  studioCtx.lineWidth = stroke.tool === "marker" ? (stroke.size || 12) * 1.35 : stroke.tool === "highlighter" ? (stroke.size || 12) * 1.9 : stroke.size || 12;
+  studioCtx.strokeStyle = stroke.color || state.studioColor;
+  studioCtx.fillStyle = stroke.color || state.studioColor;
 
-  const nextPixels = state.studioPixels.filter((pixel) => pixel.x !== x || pixel.y !== y);
-  nextPixels.push({ x, y, color: state.studioColor });
-  state.studioPixels = nextPixels.slice(-192);
+  if (stroke.tool === "eraser") {
+    studioCtx.globalCompositeOperation = "destination-out";
+  } else if (stroke.tool === "highlighter") {
+    studioCtx.globalAlpha = 0.42;
+  }
+
+  if (points.length === 1) {
+    studioCtx.beginPath();
+    studioCtx.arc(points[0].x, points[0].y, (stroke.size || 12) / 2, 0, Math.PI * 2);
+    studioCtx.fill();
+    studioCtx.restore();
+    return;
+  }
+
+  studioCtx.beginPath();
+  studioCtx.moveTo(points[0].x, points[0].y);
+
+  for (let index = 1; index < points.length - 1; index += 1) {
+    const current = points[index];
+    const next = points[index + 1];
+    studioCtx.quadraticCurveTo(current.x, current.y, (current.x + next.x) / 2, (current.y + next.y) / 2);
+  }
+
+  const last = points[points.length - 1];
+  studioCtx.lineTo(last.x, last.y);
+  studioCtx.stroke();
+  studioCtx.restore();
+}
+
+function drawLegacySoftDot(pixel) {
+  const cellWidth = elements.studioCanvas.width / 16;
+  const cellHeight = elements.studioCanvas.height / 12;
+  const x = pixel.x * cellWidth + cellWidth / 2;
+  const y = pixel.y * cellHeight + cellHeight / 2;
+
+  studioCtx.save();
+  studioCtx.fillStyle = pixel.color || state.studioColor;
+  studioCtx.beginPath();
+  studioCtx.arc(x, y, Math.min(cellWidth, cellHeight) * 0.36, 0, Math.PI * 2);
+  studioCtx.fill();
+  studioCtx.restore();
+}
+
+function drawStudioStamp(mark) {
+  const x = mark.x || elements.studioCanvas.width / 2;
+  const y = mark.y || elements.studioCanvas.height / 2;
+  const size = mark.size || 92;
+
+  studioCtx.save();
+  studioCtx.lineCap = "round";
+  studioCtx.lineJoin = "round";
+  studioCtx.lineWidth = 7;
+  studioCtx.strokeStyle = mark.color || state.studioColor;
+  studioCtx.fillStyle = colorWithAlpha(mark.color || state.studioColor, "55");
+
+  if (mark.stamp === "star") {
+    drawStar(x, y, size * 0.48, size * 0.22);
+  } else if (mark.stamp === "heart") {
+    studioCtx.beginPath();
+    studioCtx.moveTo(x, y + size * 0.34);
+    studioCtx.bezierCurveTo(x - size * 0.5, y, x - size * 0.34, y - size * 0.42, x, y - size * 0.18);
+    studioCtx.bezierCurveTo(x + size * 0.34, y - size * 0.42, x + size * 0.5, y, x, y + size * 0.34);
+    studioCtx.fill();
+    studioCtx.stroke();
+  } else if (mark.stamp === "circle") {
+    studioCtx.beginPath();
+    studioCtx.arc(x, y, size * 0.42, 0, Math.PI * 2);
+    studioCtx.fill();
+    studioCtx.stroke();
+  } else if (mark.stamp === "square") {
+    studioCtx.fillRect(x - size * 0.42, y - size * 0.42, size * 0.84, size * 0.84);
+    studioCtx.strokeRect(x - size * 0.42, y - size * 0.42, size * 0.84, size * 0.84);
+  } else {
+    studioCtx.fillStyle = mark.color || state.studioColor;
+    studioCtx.font = "bold 34px Trebuchet MS, Arial, sans-serif";
+    studioCtx.fillText(mark.text || "Great art!", x - size * 0.6, y + 10);
+  }
+
+  studioCtx.restore();
+}
+
+function addStudioStamp(stamp) {
+  const mark = {
+    kind: "stamp",
+    stamp,
+    color: state.studioColor,
+    size: stamp === "label" ? 120 : 92,
+    x: elements.studioCanvas.width * (0.35 + Math.random() * 0.3),
+    y: elements.studioCanvas.height * (0.34 + Math.random() * 0.26)
+  };
+
+  if (stamp === "label") {
+    mark.text = state.gradeLevel === "grade2" ? "I can explain my art!" : "I made this!";
+  }
+
+  state.studioPixels.push(mark);
+  state.studioPixels = state.studioPixels.slice(-180);
   saveStudio();
   drawStudio();
-  tone(360 + x * 12, 0.04);
+}
+
+function undoStudio() {
+  const index = [...state.studioPixels].map((mark, markIndex) => ({ mark, markIndex })).reverse().find((item) => item.mark.kind !== "guide")?.markIndex;
+  if (index === undefined) return;
+  state.studioPixels.splice(index, 1);
+  saveStudio();
+  drawStudio();
+}
+
+function downloadStudio() {
+  const link = document.createElement("a");
+  link.href = elements.studioCanvas.toDataURL("image/png");
+  link.download = "zemiras-potion-studio.png";
+  link.click();
 }
 
 function renderStudioPalette() {
-  const colors = [palette.coral, palette.gold, palette.leaf, palette.sky, palette.violet, palette.pink, palette.tealDark, palette.white];
+  const colors = [
+    palette.coral, palette.gold, palette.leaf, palette.sky, palette.violet, palette.pink, palette.tealDark, palette.white,
+    "#17202a", "#ff4d6d", "#ff8fab", "#fb8500", "#ffd166", "#06d6a0", "#118ab2", "#073b4c",
+    "#8ecae6", "#bde0fe", "#cdb4db", "#ffc8dd", "#f1fa8c", "#d9ed92", "#99d98c", "#52b69a",
+    "#7b2cbf", "#3a86ff", "#8338ec", "#ffbe0b", "#fb5607", "#ffffff"
+  ];
   const fragment = document.createDocumentFragment();
 
   colors.forEach((color) => {
@@ -1700,62 +2087,360 @@ function renderStudioPalette() {
     button.classList.toggle("is-active", color === state.studioColor);
     button.addEventListener("click", () => {
       state.studioColor = color;
+      state.studioTool = "brush";
       saveStudio();
+      renderBrushControls();
       renderStudioPalette();
     });
     fragment.append(button);
   });
 
   elements.studioPalette.replaceChildren(fragment);
+  elements.customStudioColor.value = normalizeHexColor(state.studioColor);
+  renderStudioBackgrounds();
+}
+
+function renderBrushControls() {
+  elements.brushToolButtons.forEach((button) => {
+    const active = button.dataset.brushTool === state.studioTool;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+
+  elements.brushSizeButtons.forEach((button) => {
+    const active = Number(button.dataset.brushSize) === state.studioBrushSize;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+}
+
+function renderStudioBackgrounds() {
+  const backgrounds = ["#fffaf0", "#ffffff", "#dff7ff", "#fff3a8", "#ffe2de", "#eee6ff", "#dff7e1", "#17202a"];
+  const fragment = document.createDocumentFragment();
+
+  backgrounds.forEach((color) => {
+    const button = document.createElement("button");
+    button.className = "background-swatch";
+    button.type = "button";
+    button.style.setProperty("--paint", color);
+    button.setAttribute("aria-label", `Canvas background ${color}`);
+    button.classList.toggle("is-active", color === state.studioBackground);
+    button.addEventListener("click", () => {
+      state.studioBackground = color;
+      saveStudio();
+      drawStudio();
+      renderStudioBackgrounds();
+    });
+    fragment.append(button);
+  });
+
+  elements.studioBackgrounds.replaceChildren(fragment);
+}
+
+function normalizeHexColor(value) {
+  return /^#[0-9a-f]{6}$/i.test(value || "") ? value : "#f26f5b";
 }
 
 function sparkleStudio() {
   const colors = [palette.coral, palette.gold, palette.leaf, palette.sky, palette.violet, palette.pink];
-  const pixels = [];
+  const marks = [];
 
-  for (let index = 0; index < 46; index += 1) {
-    pixels.push({
-      x: Math.floor(Math.random() * 16),
-      y: Math.floor(Math.random() * 12),
-      color: colors[index % colors.length]
+  for (let index = 0; index < 8; index += 1) {
+    const startX = 80 + Math.random() * 430;
+    const startY = 70 + Math.random() * 310;
+    marks.push({
+      kind: "stroke",
+      tool: "brush",
+      color: colors[index % colors.length],
+      size: 6 + (index % 3) * 4,
+      points: [
+        { x: startX, y: startY },
+        { x: startX + 24 + Math.random() * 42, y: startY - 22 + Math.random() * 44 },
+        { x: startX + 54 + Math.random() * 50, y: startY + 10 + Math.random() * 56 }
+      ]
     });
   }
 
-  state.studioPixels = pixels;
+  state.studioPixels = marks;
   saveStudio();
   drawStudio();
   celebrate();
 }
 
 function paintGuidePattern(patternName, color = "#d5f2ff") {
-  const pattern = guidePatterns[patternName] || guidePatterns.star;
-  const nextPixels = state.studioPixels.filter((pixel) => (
-    !pattern.some(([x, y]) => pixel.x === x && pixel.y === y)
-  ));
-
-  pattern.forEach(([x, y], index) => {
-    nextPixels.push({
-      x,
-      y,
-      color: index % 5 === 0 ? palette.white : color
-    });
+  state.studioPixels = state.studioPixels.filter((mark) => mark.kind !== "guide");
+  state.studioPixels.unshift({
+    kind: "guide",
+    guide: patternName,
+    color
   });
-
-  state.studioPixels = nextPixels.slice(-192);
   saveStudio();
   drawStudio();
+}
+
+function colorWithAlpha(color, alpha) {
+  return color?.startsWith("#") && color.length === 7 ? `${color}${alpha}` : color;
+}
+
+function drawOval(cx, cy, rx, ry, fill = true) {
+  studioCtx.beginPath();
+  studioCtx.moveTo(cx + rx, cy);
+  studioCtx.bezierCurveTo(cx + rx, cy + ry * 0.56, cx + rx * 0.56, cy + ry, cx, cy + ry);
+  studioCtx.bezierCurveTo(cx - rx * 0.56, cy + ry, cx - rx, cy + ry * 0.56, cx - rx, cy);
+  studioCtx.bezierCurveTo(cx - rx, cy - ry * 0.56, cx - rx * 0.56, cy - ry, cx, cy - ry);
+  studioCtx.bezierCurveTo(cx + rx * 0.56, cy - ry, cx + rx, cy - ry * 0.56, cx + rx, cy);
+  if (fill) studioCtx.fill();
+  studioCtx.stroke();
+}
+
+function drawStar(cx, cy, outer, inner) {
+  studioCtx.beginPath();
+  for (let index = 0; index < 10; index += 1) {
+    const radius = index % 2 === 0 ? outer : inner;
+    const angle = -Math.PI / 2 + index * Math.PI / 5;
+    const x = cx + Math.cos(angle) * radius;
+    const y = cy + Math.sin(angle) * radius;
+    if (index === 0) studioCtx.moveTo(x, y);
+    else studioCtx.lineTo(x, y);
+  }
+  studioCtx.closePath();
+  studioCtx.fill();
+  studioCtx.stroke();
+}
+
+function drawGuideShape(name, color = "#8cc7ff") {
+  const w = elements.studioCanvas.width;
+  const h = elements.studioCanvas.height;
+  const x = (value) => value * w;
+  const y = (value) => value * h;
+
+  studioCtx.save();
+  studioCtx.globalAlpha = 0.76;
+  studioCtx.lineCap = "round";
+  studioCtx.lineJoin = "round";
+  studioCtx.lineWidth = 6;
+  studioCtx.strokeStyle = color;
+  studioCtx.fillStyle = colorWithAlpha(color, "2e");
+  studioCtx.setLineDash([12, 10]);
+
+  if (name === "rocket") {
+    studioCtx.beginPath();
+    studioCtx.moveTo(x(0.5), y(0.16));
+    studioCtx.lineTo(x(0.37), y(0.38));
+    studioCtx.lineTo(x(0.63), y(0.38));
+    studioCtx.closePath();
+    studioCtx.fill();
+    studioCtx.stroke();
+    studioCtx.strokeRect(x(0.39), y(0.38), x(0.22), y(0.28));
+    drawOval(x(0.5), y(0.48), x(0.045), y(0.06));
+    studioCtx.beginPath();
+    studioCtx.moveTo(x(0.39), y(0.6));
+    studioCtx.lineTo(x(0.27), y(0.72));
+    studioCtx.moveTo(x(0.61), y(0.6));
+    studioCtx.lineTo(x(0.73), y(0.72));
+    studioCtx.moveTo(x(0.47), y(0.67));
+    studioCtx.lineTo(x(0.42), y(0.83));
+    studioCtx.moveTo(x(0.53), y(0.67));
+    studioCtx.lineTo(x(0.58), y(0.83));
+    studioCtx.stroke();
+  } else if (name === "star") {
+    drawStar(x(0.5), y(0.46), x(0.24), x(0.1));
+  } else if (name === "flower") {
+    for (let index = 0; index < 6; index += 1) {
+      const angle = index * Math.PI / 3;
+      drawOval(x(0.5) + Math.cos(angle) * x(0.11), y(0.34) + Math.sin(angle) * y(0.12), x(0.075), y(0.075));
+    }
+    drawOval(x(0.5), y(0.34), x(0.055), y(0.055));
+    studioCtx.beginPath();
+    studioCtx.moveTo(x(0.5), y(0.42));
+    studioCtx.lineTo(x(0.5), y(0.78));
+    studioCtx.moveTo(x(0.5), y(0.59));
+    studioCtx.quadraticCurveTo(x(0.37), y(0.58), x(0.36), y(0.7));
+    studioCtx.moveTo(x(0.5), y(0.64));
+    studioCtx.quadraticCurveTo(x(0.63), y(0.63), x(0.66), y(0.74));
+    studioCtx.stroke();
+  } else if (name === "face") {
+    drawOval(x(0.5), y(0.48), x(0.2), y(0.22));
+    studioCtx.beginPath();
+    studioCtx.moveTo(x(0.36), y(0.31));
+    studioCtx.lineTo(x(0.3), y(0.15));
+    studioCtx.lineTo(x(0.45), y(0.25));
+    studioCtx.moveTo(x(0.64), y(0.31));
+    studioCtx.lineTo(x(0.7), y(0.15));
+    studioCtx.lineTo(x(0.55), y(0.25));
+    studioCtx.moveTo(x(0.43), y(0.45));
+    studioCtx.lineTo(x(0.43), y(0.45));
+    studioCtx.moveTo(x(0.57), y(0.45));
+    studioCtx.lineTo(x(0.57), y(0.45));
+    studioCtx.moveTo(x(0.44), y(0.58));
+    studioCtx.quadraticCurveTo(x(0.5), y(0.65), x(0.56), y(0.58));
+    studioCtx.stroke();
+  } else if (name === "sun") {
+    drawOval(x(0.5), y(0.45), x(0.16), y(0.16));
+    for (let index = 0; index < 12; index += 1) {
+      const angle = index * Math.PI / 6;
+      studioCtx.beginPath();
+      studioCtx.moveTo(x(0.5) + Math.cos(angle) * x(0.2), y(0.45) + Math.sin(angle) * y(0.2));
+      studioCtx.lineTo(x(0.5) + Math.cos(angle) * x(0.29), y(0.45) + Math.sin(angle) * y(0.29));
+      studioCtx.stroke();
+    }
+  } else if (name === "fish") {
+    drawOval(x(0.46), y(0.48), x(0.19), y(0.12));
+    studioCtx.beginPath();
+    studioCtx.moveTo(x(0.64), y(0.48));
+    studioCtx.lineTo(x(0.8), y(0.36));
+    studioCtx.lineTo(x(0.8), y(0.6));
+    studioCtx.closePath();
+    studioCtx.stroke();
+    studioCtx.beginPath();
+    studioCtx.arc(x(0.38), y(0.44), 5, 0, Math.PI * 2);
+    studioCtx.stroke();
+  } else if (name === "butterfly") {
+    studioCtx.beginPath();
+    studioCtx.moveTo(x(0.5), y(0.25));
+    studioCtx.lineTo(x(0.5), y(0.72));
+    studioCtx.stroke();
+    drawOval(x(0.37), y(0.38), x(0.13), y(0.16));
+    drawOval(x(0.63), y(0.38), x(0.13), y(0.16));
+    drawOval(x(0.4), y(0.62), x(0.1), y(0.11));
+    drawOval(x(0.6), y(0.62), x(0.1), y(0.11));
+  } else if (name === "robot") {
+    studioCtx.strokeRect(x(0.37), y(0.18), x(0.26), y(0.2));
+    studioCtx.strokeRect(x(0.39), y(0.42), x(0.22), y(0.26));
+    studioCtx.beginPath();
+    studioCtx.moveTo(x(0.37), y(0.5));
+    studioCtx.lineTo(x(0.26), y(0.58));
+    studioCtx.moveTo(x(0.63), y(0.5));
+    studioCtx.lineTo(x(0.74), y(0.58));
+    studioCtx.moveTo(x(0.44), y(0.68));
+    studioCtx.lineTo(x(0.4), y(0.82));
+    studioCtx.moveTo(x(0.56), y(0.68));
+    studioCtx.lineTo(x(0.6), y(0.82));
+    studioCtx.stroke();
+  } else if (name === "house") {
+    studioCtx.strokeRect(x(0.33), y(0.42), x(0.34), y(0.3));
+    studioCtx.beginPath();
+    studioCtx.moveTo(x(0.28), y(0.42));
+    studioCtx.lineTo(x(0.5), y(0.2));
+    studioCtx.lineTo(x(0.72), y(0.42));
+    studioCtx.stroke();
+    studioCtx.strokeRect(x(0.46), y(0.56), x(0.08), y(0.16));
+    studioCtx.strokeRect(x(0.36), y(0.48), x(0.08), y(0.08));
+    studioCtx.strokeRect(x(0.56), y(0.48), x(0.08), y(0.08));
+  } else if (name === "tree") {
+    studioCtx.strokeRect(x(0.47), y(0.5), x(0.07), y(0.26));
+    drawOval(x(0.5), y(0.36), x(0.2), y(0.17));
+    drawOval(x(0.42), y(0.43), x(0.14), y(0.13));
+    drawOval(x(0.59), y(0.43), x(0.14), y(0.13));
+  } else if (name === "cupcake") {
+    studioCtx.beginPath();
+    studioCtx.moveTo(x(0.35), y(0.5));
+    studioCtx.lineTo(x(0.65), y(0.5));
+    studioCtx.lineTo(x(0.59), y(0.78));
+    studioCtx.lineTo(x(0.41), y(0.78));
+    studioCtx.closePath();
+    studioCtx.stroke();
+    studioCtx.beginPath();
+    studioCtx.moveTo(x(0.35), y(0.49));
+    studioCtx.quadraticCurveTo(x(0.42), y(0.28), x(0.5), y(0.4));
+    studioCtx.quadraticCurveTo(x(0.58), y(0.28), x(0.65), y(0.49));
+    studioCtx.stroke();
+    studioCtx.arc(x(0.5), y(0.28), 8, 0, Math.PI * 2);
+    studioCtx.stroke();
+  } else if (name === "turtle") {
+    drawOval(x(0.48), y(0.5), x(0.2), y(0.14));
+    drawOval(x(0.72), y(0.48), x(0.07), y(0.06));
+    [["0.34", "0.65"], ["0.47", "0.66"], ["0.35", "0.36"], ["0.57", "0.36"]].forEach(([px, py]) => drawOval(x(Number(px)), y(Number(py)), x(0.04), y(0.04)));
+  } else if (name === "rainbow") {
+    [0.32, 0.4, 0.48].forEach((height, index) => {
+      studioCtx.beginPath();
+      studioCtx.arc(x(0.5), y(0.78), x(0.32 - index * 0.07), Math.PI, Math.PI * 2);
+      studioCtx.stroke();
+    });
+    drawOval(x(0.24), y(0.78), x(0.08), y(0.045));
+    drawOval(x(0.76), y(0.78), x(0.08), y(0.045));
+  } else if (name === "moon") {
+    studioCtx.beginPath();
+    studioCtx.arc(x(0.53), y(0.43), x(0.2), Math.PI * 0.25, Math.PI * 1.75);
+    studioCtx.quadraticCurveTo(x(0.39), y(0.43), x(0.66), y(0.24));
+    studioCtx.stroke();
+  } else if (name === "car") {
+    studioCtx.strokeRect(x(0.25), y(0.5), x(0.5), y(0.16));
+    studioCtx.beginPath();
+    studioCtx.moveTo(x(0.37), y(0.5));
+    studioCtx.lineTo(x(0.45), y(0.36));
+    studioCtx.lineTo(x(0.6), y(0.36));
+    studioCtx.lineTo(x(0.68), y(0.5));
+    studioCtx.stroke();
+    drawOval(x(0.38), y(0.68), x(0.055), y(0.055));
+    drawOval(x(0.64), y(0.68), x(0.055), y(0.055));
+  } else if (name === "balloon") {
+    drawOval(x(0.5), y(0.32), x(0.14), y(0.18));
+    studioCtx.beginPath();
+    studioCtx.moveTo(x(0.5), y(0.5));
+    studioCtx.quadraticCurveTo(x(0.44), y(0.62), x(0.51), y(0.78));
+    studioCtx.stroke();
+  } else if (name === "iceCream") {
+    studioCtx.beginPath();
+    studioCtx.moveTo(x(0.38), y(0.5));
+    studioCtx.lineTo(x(0.62), y(0.5));
+    studioCtx.lineTo(x(0.5), y(0.82));
+    studioCtx.closePath();
+    studioCtx.stroke();
+    drawOval(x(0.5), y(0.38), x(0.15), y(0.12));
+    drawOval(x(0.43), y(0.48), x(0.12), y(0.1));
+    drawOval(x(0.57), y(0.48), x(0.12), y(0.1));
+  } else if (name === "dino") {
+    drawOval(x(0.48), y(0.55), x(0.22), y(0.12));
+    studioCtx.beginPath();
+    studioCtx.moveTo(x(0.63), y(0.48));
+    studioCtx.quadraticCurveTo(x(0.68), y(0.28), x(0.78), y(0.34));
+    studioCtx.moveTo(x(0.29), y(0.55));
+    studioCtx.quadraticCurveTo(x(0.16), y(0.46), x(0.18), y(0.33));
+    studioCtx.moveTo(x(0.38), y(0.66));
+    studioCtx.lineTo(x(0.35), y(0.8));
+    studioCtx.moveTo(x(0.55), y(0.66));
+    studioCtx.lineTo(x(0.57), y(0.8));
+    studioCtx.stroke();
+  } else if (name === "boat") {
+    studioCtx.beginPath();
+    studioCtx.moveTo(x(0.26), y(0.58));
+    studioCtx.quadraticCurveTo(x(0.5), y(0.78), x(0.74), y(0.58));
+    studioCtx.lineTo(x(0.26), y(0.58));
+    studioCtx.stroke();
+    studioCtx.moveTo(x(0.5), y(0.58));
+    studioCtx.lineTo(x(0.5), y(0.25));
+    studioCtx.lineTo(x(0.66), y(0.48));
+    studioCtx.lineTo(x(0.5), y(0.48));
+    studioCtx.stroke();
+  } else {
+    drawOval(x(0.5), y(0.46), x(0.18), y(0.18));
+    studioCtx.beginPath();
+    studioCtx.moveTo(x(0.5), y(0.25));
+    studioCtx.lineTo(x(0.5), y(0.67));
+    studioCtx.moveTo(x(0.36), y(0.47));
+    studioCtx.lineTo(x(0.22), y(0.42));
+    studioCtx.moveTo(x(0.64), y(0.47));
+    studioCtx.lineTo(x(0.78), y(0.42));
+    studioCtx.stroke();
+  }
+
+  studioCtx.restore();
 }
 
 function mixPotion() {
   const adjective = pickRandom(potionAdjectives);
   const subject = pickRandom(potionSubjects);
+  const tutorials = drawingTutorials.filter((tutorial) => tutorial.guide === subject.guide);
   state.currentPotion = {
     title: `Draw a ${adjective} ${subject.name}`,
     guide: subject.guide,
     color: subject.color,
-    prompt: `Try big shapes first, then add ${adjective} details.`
+    prompt: `Use regular brush strokes. Try the big shape first, then add ${adjective} details.`
   };
+  state.currentTutorial = pickRandom(tutorials.length ? tutorials : drawingTutorials);
   renderPotion();
+  setTutorialSpotlight(state.currentTutorial);
   saveStudio();
   celebrate();
 }
@@ -1772,7 +2457,15 @@ function renderPotion() {
 
   elements.potionTitle.textContent = state.currentPotion.title;
   elements.potionPrompt.textContent = state.currentPotion.prompt;
-  elements.potionChip.textContent = "Picture Potion";
+  elements.potionChip.textContent = state.gradeLevel === "grade2" ? "2nd Grade Drawing Potion" : "1st Grade Drawing Potion";
+
+  const lesson = state.currentTutorial || drawingTutorials.find((tutorial) => tutorial.guide === state.currentPotion.guide) || drawingTutorials[0];
+  elements.potionSteps.replaceChildren();
+  lesson.steps.forEach((step, index) => {
+    const item = document.createElement("li");
+    item.textContent = `${index + 1}. ${step}`;
+    elements.potionSteps.append(item);
+  });
 }
 
 function getFilteredTutorials() {
@@ -2167,6 +2860,7 @@ function initStudio(shouldLoad = true) {
   if (shouldLoad) {
     loadStudio();
   }
+  renderBrushControls();
   renderStudioPalette();
   renderPotion();
   renderTutorials();
@@ -2181,6 +2875,17 @@ function attachEvents() {
       state.storyStep = 0;
       state.storyPicks = [];
       renderQuest();
+    });
+  });
+
+  elements.gradeButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      state.gradeLevel = button.dataset.gradeLevel === "grade2" ? "grade2" : "grade1";
+      state.storyStep = 0;
+      state.storyPicks = [];
+      renderPotion();
+      renderQuest();
+      saveCurrentUserProfile();
     });
   });
 
@@ -2246,13 +2951,47 @@ function attachEvents() {
 
   elements.studioCanvas.addEventListener("pointerdown", (event) => {
     elements.studioCanvas.setPointerCapture(event.pointerId);
-    paintStudioAt(event.clientX, event.clientY);
+    startStudioStroke(event.clientX, event.clientY);
   });
 
   elements.studioCanvas.addEventListener("pointermove", (event) => {
     if (event.buttons !== 1) return;
-    paintStudioAt(event.clientX, event.clientY);
+    extendStudioStroke(event.clientX, event.clientY);
   });
+
+  elements.studioCanvas.addEventListener("pointerup", finishStudioStroke);
+  elements.studioCanvas.addEventListener("pointercancel", finishStudioStroke);
+
+  elements.brushToolButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      state.studioTool = button.dataset.brushTool;
+      saveStudio();
+      renderBrushControls();
+    });
+  });
+
+  elements.brushSizeButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      state.studioBrushSize = Number(button.dataset.brushSize) || 12;
+      saveStudio();
+      renderBrushControls();
+    });
+  });
+
+  elements.customStudioColor.addEventListener("input", (event) => {
+    state.studioColor = normalizeHexColor(event.target.value);
+    state.studioTool = "brush";
+    saveStudio();
+    renderBrushControls();
+    renderStudioPalette();
+  });
+
+  elements.stampButtons.forEach((button) => {
+    button.addEventListener("click", () => addStudioStamp(button.dataset.stamp));
+  });
+
+  elements.undoStudioButton.addEventListener("click", undoStudio);
+  elements.downloadStudioButton.addEventListener("click", downloadStudio);
 
   elements.sparkleStudioButton.addEventListener("click", sparkleStudio);
   elements.potionButton.addEventListener("click", mixPotion);
@@ -2309,9 +3048,10 @@ function attachEvents() {
 
   elements.clearStudioButton.addEventListener("click", () => {
     state.studioPixels = [];
+    state.studioDrawing = null;
     saveStudio();
     drawStudio();
-    setFeedback("Pixel Studio is clear and ready.");
+    setFeedback("Paint Studio is clear and ready.");
   });
 
   elements.soundButton.addEventListener("click", () => {
